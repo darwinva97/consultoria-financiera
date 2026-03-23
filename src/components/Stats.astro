@@ -1,0 +1,128 @@
+---
+const stats = [
+  { value: 1500, suffix: '+', label: 'Clientes Atendidos', description: 'Empresas y particulares' },
+  { value: 23, suffix: '', label: 'Años de Experiencia', description: 'En el mercado financiero' },
+  { value: 850, suffix: 'M', label: 'Millones Gestionados', description: 'En activos bajo gestión' },
+  { value: 98, suffix: '%', label: 'Satisfacción del Cliente', description: 'Índice de retención' },
+];
+---
+
+<section class="stats-section" id="resultados">
+  <div class="stats-bg">
+    <div class="stats-pattern"></div>
+  </div>
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-label" style="color: var(--accent);">Nuestros Resultados</span>
+      <h2 class="section-title" style="color: var(--white);">Cifras que respaldan nuestra trayectoria</h2>
+      <p class="section-subtitle" style="color: var(--text-on-dark);">
+        Cada número representa la confianza depositada en nosotros y el compromiso
+        que mantenemos con la excelencia profesional.
+      </p>
+    </div>
+
+    <div class="stats-grid">
+      {stats.map((stat, i) => (
+        <div class="stat-card fade-in" style={`transition-delay: ${i * 0.15}s`}>
+          <div class="stat-value" data-count={stat.value} data-suffix={stat.suffix}>
+            0{stat.suffix}
+          </div>
+          <div class="stat-label">{stat.label}</div>
+          <div class="stat-desc">{stat.description}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .stats-section {
+    position: relative;
+    padding: 100px 0;
+    overflow: hidden;
+  }
+
+  .stats-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-light));
+  }
+
+  .stats-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image:
+      linear-gradient(30deg, var(--accent) 12%, transparent 12.5%, transparent 87%, var(--accent) 87.5%, var(--accent)),
+      linear-gradient(150deg, var(--accent) 12%, transparent 12.5%, transparent 87%, var(--accent) 87.5%, var(--accent)),
+      linear-gradient(30deg, var(--accent) 12%, transparent 12.5%, transparent 87%, var(--accent) 87.5%, var(--accent)),
+      linear-gradient(150deg, var(--accent) 12%, transparent 12.5%, transparent 87%, var(--accent) 87.5%, var(--accent));
+    background-size: 80px 140px;
+    background-position: 0 0, 0 0, 40px 70px, 40px 70px;
+  }
+
+  .stats-section .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+
+  .stat-card {
+    text-align: center;
+    padding: 40px 20px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(4px);
+    transition: all var(--transition);
+  }
+
+  .stat-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-4px);
+    border-color: rgba(201, 168, 76, 0.3);
+  }
+
+  .stat-value {
+    font-family: var(--font-heading);
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    color: var(--accent);
+    margin-bottom: 8px;
+    line-height: 1.1;
+  }
+
+  .stat-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .stat-desc {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  @media (max-width: 900px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 500px) {
+    .stats-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .stat-card {
+      padding: 32px 20px;
+    }
+  }
+</style>
